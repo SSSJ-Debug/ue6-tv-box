@@ -1,0 +1,8 @@
+# 频道表示例（示例地址，请换成你在当地合法可用的直播源）
+# 格式：分组|名称|地址
+#
+# 想换源不必重编译：把同格式的 channels.txt 推到设备 /sdcard/tv/channels.txt，
+# App 启动时会优先读它；文件内以 # 开头的行会被忽略。
+中央|CCTV-1 综合|http://example.invalid/live/cctv1.m3u8
+中央|CCTV-2 财经|http://example.invalid/live/cctv2.m3u8
+卫视|示例卫视|http://example.invalid/live/example.m3u8

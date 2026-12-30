@@ -1,0 +1,29 @@
+# 构建产物
+*.class
+*.dex
+out/
+build/
+unsigned.apk
+aligned.apk
+res.apk
+*.idsig
+
+# 签名密钥（自己生成，绝不入库）
+*.jks
+*.keystore
+*.p12
+
+# 设备/本地配置与密钥
+*.log
+*.log.1
+*.bak
+*.bak.*
+a2dp_keys.txt
+a2dp_push_macs.txt
+local.properties
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

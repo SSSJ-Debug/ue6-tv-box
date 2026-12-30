@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UE6 硬件配置清单</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    background:#fff;color:#141414;padding:72px 80px 88px;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+  .kicker{font-size:17px;letter-spacing:5px;color:#8a8a8a;margin-bottom:20px}
+  h1{font-size:60px;font-weight:700;letter-spacing:1px;line-height:1.05}
+  .lede{margin-top:18px;font-size:21px;color:#5b5b5b;line-height:1.55}
+  .lede code{background:#f2f2f2;padding:1px 6px;border-radius:3px;font-size:18px;
+             font-family:ui-monospace,Menlo,monospace}
+  hr.top{height:3px;background:#141414;border:0;margin:34px 0 0}
+
+  .figures{display:flex;margin-top:36px;margin-bottom:50px}
+  .fig{flex:1;padding:0 28px;border-left:1px solid #dcdcdc}
+  .fig:first-child{padding-left:0;border-left:0}
+  .fig .num{font-size:44px;font-weight:700;letter-spacing:-.5px;line-height:1;
+            font-variant-numeric:tabular-nums}
+  .fig .num s{text-decoration:none;font-size:22px;font-weight:600;color:#5b5b5b;margin-left:5px}
+  .fig .cap{margin-top:12px;font-size:17px;color:#767676;letter-spacing:.5px}
+
+  .cols{display:flex;gap:54px}
+  .col{flex:1}
+  .col h2{font-size:16.5px;letter-spacing:4px;color:#8a8a8a;font-weight:600;
+          padding-bottom:11px;border-bottom:2px solid #141414;margin-bottom:4px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;
+       padding:10px 0;border-bottom:1px solid #ececec;font-size:18.5px}
+  .row span:first-child{color:#767676}
+  .row span:last-child{font-weight:600;text-align:right}
+  .row em{font-style:normal;color:#8a8a8a;font-weight:400;font-size:15.5px;margin-left:4px}
+
+  .note{margin-top:38px;padding:19px 0 0;border-top:1px solid #ececec;
+        font-size:17px;color:#6f6f6f;line-height:1.65}
+  .note b{color:#141414;font-weight:600}
+  .foot{margin-top:24px;display:flex;justify-content:space-between;
+        font-size:15.5px;color:#8a8a8a;padding-top:16px;border-top:1px solid #ececec}
+  .mark{display:inline-block;width:8px;height:8px;background:#1d4ed8;margin-right:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">DEVICE SPEC / 设备实测</div>
+  <h1>UE6 硬件配置清单</h1>
+  <div class="lede">
+    优学派 UE6 学习机 · <i>Beelink q201</i> ODM 方案 ·
+    数据全部取自设备 <code>/proc</code>、<code>/sys</code> 与 <code>getprop</code>，非厂商规格书
+  </div>
+
+  <hr class="top">
+
+  <div class="figures">
+    <div class="fig"><div class="num">Amlogic S912</div><div class="cap">SoC 平台（代号 gxm）</div></div>
+    <div class="fig"><div class="num">8<s>核</s> 1.5<s>GHz</s></div><div class="cap">Cortex-A53 / 最高主频</div></div>
+    <div class="fig"><div class="num">2<s>GB</s> + 16<s>GB</s></div><div class="cap">运行内存 + eMMC 存储</div></div>
+    <div class="fig"><div class="num">Mali-T820</div><div class="cap">GPU / OpenGL ES 3.0</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h2>核心平台</h2>
+      <div class="row"><span>SoC</span><span>Amlogic S912 <em>gxm</em></span></div>
+      <div class="row"><span>CPU</span><span>8 × A53 @1.512G</span></div>
+      <div class="row"><span>GPU</span><span>Mali-T820</span></div>
+      <div class="row"><span>图形接口</span><span>OpenGL ES 3.0</span></div>
+      <div class="row"><span>内核</span><span>Linux 3.14.29</span></div>
+      <div class="row"><span>架构</span><span>aarch64</span></div>
+      <div class="row"><span>温度</span><span>约 52 ℃</span></div>
+    </div>
+
+    <div class="col">
+      <h2>内存与存储</h2>
+      <div class="row"><span>内存</span><span>1.81 GB <em>可见</em></span></div>
+      <div class="row"><span>交换分区</span><span>512 MB</span></div>
+      <div class="row"><span>存储介质</span><span>eMMC</span></div>
+      <div class="row"><span>总容量</span><span>约 14.5 GB</span></div>
+      <div class="row"><span>/system</span><span>2.9 G <em>用 1.8 G</em></span></div>
+      <div class="row"><span>/data</span><span>10 G <em>用 4.0 G</em></span></div>
+      <div class="row"><span>/cache</span><span>496 M</span></div>
+    </div>
+
+    <div class="col">
+      <h2>显示</h2>
+      <div class="row"><span>HDMI 输出</span><span>1080p 60Hz</span></div>
+      <div class="row"><span>支持模式</span><span>480p — 1080p</span></div>
+      <div class="row"><span>内部小屏</span><span>480 × 272</span></div>
+      <div class="row"><span>物理分辨率</span><span>1920 × 1080</span></div>
+      <div class="row"><span>默认密度</span><span>240 dpi</span></div>
+      <div class="row"><span>TV 密度</span><span>320 dpi</span></div>
+      <div class="row"><span>热插拔</span><span>自动切换</span></div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:42px">
+    <div class="col">
+      <h2>连接</h2>
+      <div class="row"><span>蓝牙芯片</span><span>BCM4345C0</span></div>
+      <div class="row"><span>蓝牙版本</span><span>HCI 4.1 <em>LMP 0x6119</em></span></div>
+      <div class="row"><span>蓝牙串口</span><span>/dev/ttyS1 @2 Mbps</span></div>
+      <div class="row"><span>Wi-Fi</span><span>Broadcom FMAC</span></div>
+      <div class="row"><span>有线网络</span><span>百兆 eth0</span></div>
+      <div class="row"><span>USB</span><span>2 路 Host</span></div>
+      <div class="row"><span>ADB</span><span>网络调试 5555</span></div>
+    </div>
+
+    <div class="col">
+      <h2>系统</h2>
+      <div class="row"><span>Android</span><span>7.1.2 <em>API 25</em></span></div>
+      <div class="row"><span>构建类型</span><span>userdebug</span></div>
+      <div class="row"><span>签名</span><span>test-keys</span></div>
+      <div class="row"><span>指纹</span><span>Beelink/q201/q201</span></div>
+      <div class="row"><span>构建日期</span><span>2020-01-14</span></div>
+      <div class="row"><span>厂商</span><span>Youxuepai</span></div>
+      <div class="row"><span>型号</span><span>UE6 <em>板卡 q201</em></span></div>
+    </div>
+
+    <div class="col">
+      <h2>多媒体与其它</h2>
+      <div class="row"><span>摄像头</span><span>1 路 <em>Amlogic ISP</em></span></div>
+      <div class="row"><span>音频</span><span>AML-M8AUDIO</span></div>
+      <div class="row"><span>硬件解码</span><span>H.264 / H.265</span></div>
+      <div class="row"><span>传感器</span><span>无</span></div>
+      <div class="row"><span>dm-verity</span><span>未开启</span></div>
+      <div class="row"><span>root</span><span>adb root 可用</span></div>
+      <div class="row"><span>系统分区</span><span>可读写</span></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>一个硬件细节：</b>BCM4345C0 的固件补丁没有烧进 ROM。芯片断电后 RAM 中的补丁即丢失，
+    主机必须重新下发 <b>338 条 patchram 记录</b>（约 13 秒）——这是开机后蓝牙就绪需要 35 秒的根本原因，
+    也是无法再压缩的硬下限。
+  </div>
+
+  <div class="foot">
+    <div><span class="mark"></span>已实现：蓝牙音箱（iPhone / 安卓双通）· 电视直播 · 1080p 输出 · 开机自启</div>
+    <div>2026-12-10</div>
+  </div>
+
+</div>
+</body>
+</html>

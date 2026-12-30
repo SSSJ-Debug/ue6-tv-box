@@ -1,0 +1,8 @@
+# 「推手白名单」示例文件
+# 复制到设备：/data/local/tmp/a2dp_push_macs.txt
+#
+# 这里**只写 iPhone / iPad 的蓝牙 MAC**（每行一个，格式 AA:BB:CC:DD:EE:FF）。
+# 安卓手机自己会发起 AVDTP，如果它也在名单里会被我们抢先推手 -> 撞车 -> 卡「正在连接」。
+# 查看 iPhone 蓝牙地址：设置 -> 通用 -> 关于本机 -> 蓝牙（部分 iOS 版本不显示时可用
+# 其它已配对设备/抓包工具查看）。<IPHONE-MAC> 请替换成你自己的。
+<IPHONE-MAC>
